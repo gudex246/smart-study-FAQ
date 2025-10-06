@@ -1,0 +1,236 @@
+Sure! Here’s a **complete, modern FAQ + Student Registration website** template for your tutorial program (like *Smart Study Tutorial*).
+
+It includes:
+✅ A home section
+✅ A Frequently Asked Questions (FAQ) section
+✅ A registration form for students (to register for your tutorial)
+✅ A simple, elegant design (mobile-friendly)
+
+---
+
+### 🌐 Full Code (HTML + CSS + JavaScript)
+
+You can copy this into a file named `index.html` and open it in your browser — or upload it to **GitHub Pages** to make it public.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Study Tutorial | FAQ & Registration</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      background: #1e293b;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 0.7rem;
+    }
+
+    nav a {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    section {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #0f172a;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #38bdf8;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    /* FAQ Styles */
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1rem 0;
+    }
+
+    .faq-question {
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .faq-question::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      font-weight: 700;
+    }
+
+    .faq-item.active .faq-question::after {
+      content: "-";
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 0.5rem;
+      color: #475569;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* Registration Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input, select, textarea, button {
+      padding: 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #0ea5e9;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #0284c7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      background: #0f172a;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Smart Study Tutorial</h1>
+    <p>Learn Better. Prepare Smarter. Succeed Faster. 📚✨</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#faq">FAQ</a>
+    <a href="#register">Register</a>
+  </nav>
+
+  <section id="home">
+    <h2>Welcome!</h2>
+    <p>Welcome to <strong>Smart Study Tutorial</strong> — your all-in-one platform for university preparation! We teach in both <strong>Afaan Oromo</strong> and <strong>Amharic</strong>, provide short video lessons, brief notes, and conduct mock online exams for students, especially for Haramaya University and COC exams. 🎓</p>
+  </section>
+
+  <section id="faq">
+    <h2>Frequently Asked Questions</h2>
+    
+    <div class="faq-item">
+      <div class="faq-question">1. What languages do you teach in?</div>
+      <div class="faq-answer">We teach in both Afaan Oromo and Amharic to help all students understand better. 🌍</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">2. Do you provide past exam questions?</div>
+      <div class="faq-answer">Yes! We include last year's COC and Haramaya University mid & final exam questions for better preparation. 📝</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">3. How do I register for the tutorial?</div>
+      <div class="faq-answer">You can fill in the registration form below or contact us via Telegram after submitting your details. 📩</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">4. Do you give online exams?</div>
+      <div class="faq-answer">Yes, we provide online exams for freshman students to help them practice before the real university exam. 💻</div>
+    </div>
+  </section>
+
+  <section id="register">
+    <h2>Student Registration Form</h2>
+    <form onsubmit="return registerStudent(event)">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="text" id="department" placeholder="Department / Field of Study" required />
+      <select id="year" required>
+        <option value="">Select Year</option>
+        <option value="Freshman">Freshman</option>
+        <option value="Second Year">Second Year</option>
+        <option value="Third Year">Third Year</option>
+      </select>
+      <input type="text" id="phone" placeholder="Phone Number / Telegram" required />
+      <textarea id="reason" rows="3" placeholder="Why do you want to join Smart Study Tutorial?" required></textarea>
+      <button type="submit">Submit Registration</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Smart Study Tutorial. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // FAQ Toggle
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('active');
+      });
+    });
+
+    // Registration submission
+    function registerStudent(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+
+      alert(`✅ Thank you ${name}! Your registration has been received.\nWe'll contact you soon via ${phone}.`);
+      event.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
+```
+
+
